@@ -1,0 +1,63 @@
+﻿@model List<Customer>
+
+<div class="pagetitle">
+    <h1>Customer</h1>
+    <div class="row">
+        <div class="col-md-10">
+            <nav>
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Home">Home</a></li>
+                    <li class="breadcrumb-item active">Customer</li>
+                </ol>
+            </nav>
+        </div>
+
+        <div class="col-md-2 text-end">
+            <a asp-action="Create" class="btn btn-primary btn-sm">Create New</a>
+        </div>
+    </div>
+</div><!-- End Page Title -->
+
+<section class="section">
+    <div class="row">
+        <div class="col-lg-12">
+
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Datatables</h5>
+
+                    <table class="table datatable">
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Name</th>
+                                <th scope="col">Phone</th>
+                                <th scope="col">Email</th>
+                                <th scope="col"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var customer in Model)
+                            {
+                                <tr>
+                                    <td> @customer.Id</td>
+                                    <td> @customer.FullName</td>
+                                    <td> @customer.PhoneNumber</td>
+                                    <td> @customer.Email</td>
+                                    <td>
+                                        <a class="bx bxs-comment-edit fs-5 text-black" asp-action="Edit" asp-route-id="@customer.Id"> </a> |
+                                        <a class="ri-eye-fill text-info fs-5 " asp-action="Details" asp-route-id="@customer.Id"> </a> |
+                                        <a class="csDelete bx bx-message-x text-danger fs-5" asp-action="Delete" asp-route-id="@customer.Id"> </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                  
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

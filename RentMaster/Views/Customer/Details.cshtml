@@ -1,0 +1,39 @@
+﻿@model Customer
+
+
+<div class="pagetitle">
+    <h1>Create</h1>
+
+    <div class="col-md-10">
+        <nav>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Home">Home</a></li>
+                <li class="breadcrumb-item "><a asp-action="Index" asp-controller="Customer">Customer</a></li>
+                <li class="breadcrumb-item active">Details</li>
+            </ol>
+        </nav>
+    </div>
+
+
+</div><!-- End Page Title -->
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title text-center">More Details For The Customer : @Model.Id</h5>
+
+             
+                    <ul class="list-group">
+                        <li class="list-group-item">@Model.FullName</li>
+                        <li class="list-group-item">@Model.PhoneNumber</li>
+                        <li class="list-group-item">@Model.Email</li>
+                    </ul>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
